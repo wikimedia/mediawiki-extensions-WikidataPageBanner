@@ -16,6 +16,7 @@ use MediaWiki\Skin\Skin;
 use MediaWiki\Title\Title;
 use OOUI\IconWidget;
 use Wikimedia\Message\ListType;
+use Wikimedia\Parsoid\Core\SectionMetadata;
 
 /**
  * This class implements the hookhandlers for WikidataPageBanner
@@ -238,7 +239,7 @@ class Hooks implements
 	 * Nests child sections within their parent sections.
 	 * Based on code in SkinComponentTableOfContents.
 	 *
-	 * @param array $sections
+	 * @param SectionMetadata[] $sections
 	 * @param int $toclevel
 	 * @return array
 	 */
