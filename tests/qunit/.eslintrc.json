@@ -1,9 +1,0 @@
-{
-	"root": true,
-	"extends": [
-		"wikimedia/mediawiki/qunit"
-	],
-	"rules": {
-		"no-jquery/no-constructor-attributes": "warn"
-	}
-}
