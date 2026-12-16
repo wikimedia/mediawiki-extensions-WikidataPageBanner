@@ -1,5 +1,5 @@
 ( function () {
-	var $wpbBannerImageContainer = $( '.wpb-topbanner' ),
+	const $wpbBannerImageContainer = $( '.wpb-topbanner' ),
 		$img = $( 'img.wpb-banner-image' );
 
 	/**
@@ -16,16 +16,16 @@
 	 */
 	function getMargin( isVert, image, container, offset ) {
 		// The max that the image can be moved without leaving blank space.
-		var max = image - container;
+		const max = image - container;
 		// Move the origin to the top or left of the space,
 		// and turn it into a value between 0 and 1 (instead of between 1 and -1).
-		var offsetRatio = ( ( isVert ? 1 : -1 ) * offset + 1 ) / 2;
+		const offsetRatio = ( ( isVert ? 1 : -1 ) * offset + 1 ) / 2;
 		// Calculate the offset to the origin center of the image.
-		var offsetToCenter = image * offsetRatio;
+		const offsetToCenter = image * offsetRatio;
 		// Subtract half the container dimension to get the offset to edge of banner.
-		var margin = offsetToCenter - ( container / 2 );
+		const margin = offsetToCenter - ( container / 2 );
 		// Constrain the offset to be within the allowed bounds.
-		var finalMargin = margin;
+		let finalMargin = margin;
 		if ( margin > max ) {
 			finalMargin = max;
 		} else if ( margin < 0 ) {
@@ -40,11 +40,11 @@
 		 * Javascript to fine tune position of banner according to position coordinates.
 		 */
 		// extract position parameters
-		var $wpbBannerImage = $container.find( '.wpb-banner-image' ),
-			totalOffsetX = 0,
-			totalOffsetY = 0,
+		const $wpbBannerImage = $container.find( '.wpb-banner-image' ),
 			containerWidth = $container.width(),
-			containerHeight = $container.height(),
+			containerHeight = $container.height();
+		let totalOffsetX = 0,
+			totalOffsetY = 0,
 			centerX = $wpbBannerImage.data( 'pos-x' ),
 			centerY = $wpbBannerImage.data( 'pos-y' );
 
@@ -52,8 +52,8 @@
 		// it may return a fractional size for the image.
 		// While this doesn't overflow the container,
 		// it does mess up the bannerImgHeight > containerHeight comparison below, so floor()
-		var bannerImgHeight = Math.floor( $wpbBannerImage.height() );
-		var bannerImgWidth = Math.floor( $wpbBannerImage.width() );
+		const bannerImgHeight = Math.floor( $wpbBannerImage.height() );
+		const bannerImgWidth = Math.floor( $wpbBannerImage.width() );
 
 		// reset translations applied by css
 		$wpbBannerImage.css( {
@@ -99,12 +99,12 @@
 	}
 	$( window ).on( 'resize', mw.util.debounce(
 		100,
-		function () {
+		() => {
 			positionBanner( $wpbBannerImageContainer );
 		}
 	) );
 	// set focus after image has loaded
-	$img.on( 'load', function () {
+	$img.on( 'load', () => {
 		positionBanner( $wpbBannerImageContainer );
 		$wpbBannerImageContainer.addClass( 'wpb-positioned-banner' );
 	} );

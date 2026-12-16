@@ -1,11 +1,9 @@
 {
 	"root": true,
 	"extends": [
-		"wikimedia",
-		"wikimedia/qunit"
+		"wikimedia/mediawiki/qunit"
 	],
-	"env": {
-		"jquery": true
-	},
-	"rules": {}
+	"rules": {
+		"no-jquery/no-constructor-attributes": "warn"
+	}
 }
