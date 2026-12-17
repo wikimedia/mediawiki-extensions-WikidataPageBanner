@@ -160,24 +160,22 @@ class Banner {
 		$config = self::getWPBConfig();
 		$urls = static::getStandardSizeUrls( $bannername );
 		$banner = null;
-		/** @var string srcset attribute for <img> element of banner image */
-		$srcset = [];
 
 		// if a valid bannername given, set banner
 		if ( $urls ) {
-			// @var int index variable
+			$srcsetArray = [];
+			$sizes = $config->get( 'WPBStandardSizes' );
 			$i = 0;
 			foreach ( $urls as $url ) {
-				$size = $config->get( 'WPBStandardSizes' );
-				$size = $size[$i];
+				$size = $sizes[$i];
 				// add url with width and a comma if not adding the last url
 				if ( $i < count( $urls ) ) {
-					$srcset[] = "$url {$size}w";
+					$srcsetArray[] = "$url {$size}w";
 				}
 				$i++;
 			}
-			// create full src set from individual urls, separated by comma
-			$srcset = implode( ',', $srcset );
+			// create full src set attribute for <img> element of banner image from individual urls, separated by comma
+			$srcset = implode( ',', $srcsetArray );
 			// use largest image url as src attribute
 			$bannerurl = $urls[count( $urls ) - 1];
 			$bannerfile = Title::newFromText( "File:$bannername" );
