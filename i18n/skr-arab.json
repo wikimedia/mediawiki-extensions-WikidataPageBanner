@@ -1,0 +1,10 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"wikidatapagebanner-desc": "مضموناں دے شروع وچ وکی صفحیاں دے مخصوص صفحیاں تے بینر پیش کرو",
+	"wikidatapagebanner-invalid-arguments": "PAGEBANNER وچ ورتے ڳئے ہیٹھ دلائل غیر درست یا نامعلوم ہن: $1",
+	"wikidatapagebanner-invalid-arguments-cat": "نامعلوم پیرامیٹراں نال WikidataPageBanner"
+}
